@@ -1,8 +1,6 @@
 services:
   web:
-    image: nginx:alpine
+    build: .
     ports:
       - "1872:80"
-    volumes:
-      - ./:/usr/share/nginx/html
     restart: always
