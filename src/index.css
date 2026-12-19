@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="studio"] {
+    --bg: #080d1a;
+    --bg-elev: #0f172a;
+    --bg-card: rgba(15, 23, 42, 0.78);
+    --bg-card-hover: rgba(23, 35, 61, 0.92);
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(245, 158, 11, 0.48);
+    --accent: #f59e0b;
+    --accent-2: #34d399;
+    --accent-3: #fb7185;
+    --accent-fg: #090d16;
+    --glow: rgba(245, 158, 11, 0.16);
+    --canvas-node: rgba(245, 158, 11, 0.65);
+    --canvas-line: rgba(148, 163, 184, 0.14);
+    --shadow-card: 0 18px 45px -24px rgba(2, 6, 23, 0.85);
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  [data-theme="buckeye"] {
+    --bg: #faf7f2;
+    --bg-elev: #f3ede2;
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --bg-card-hover: #ffffff;
+    --text: #18181b;
+    --text-muted: #52525b;
+    --border: rgba(24, 24, 27, 0.12);
+    --border-strong: rgba(186, 12, 47, 0.5);
+    --accent: #ba0c2f;
+    --accent-2: #0f766e;
+    --accent-3: #d97706;
+    --accent-fg: #ffffff;
+    --glow: rgba(186, 12, 47, 0.11);
+    --canvas-node: rgba(186, 12, 47, 0.45);
+    --canvas-line: rgba(24, 24, 27, 0.08);
+    --shadow-card: 0 14px 32px -18px rgba(24, 24, 27, 0.16);
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  [data-theme="terminal"] {
+    --bg: #050c09;
+    --bg-elev: #0a1712;
+    --bg-card: rgba(10, 23, 18, 0.86);
+    --bg-card-hover: rgba(15, 36, 28, 0.96);
+    --text: #d1fae5;
+    --text-muted: #6ee7b7;
+    --border: rgba(52, 211, 153, 0.22);
+    --border-strong: rgba(52, 211, 153, 0.65);
+    --accent: #34d399;
+    --accent-2: #fbbf24;
+    --accent-3: #38bdf8;
+    --accent-fg: #04100b;
+    --glow: rgba(52, 211, 153, 0.18);
+    --canvas-node: rgba(52, 211, 153, 0.7);
+    --canvas-line: rgba(52, 211, 153, 0.14);
+    --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+    --font-display: "JetBrains Mono", ui-monospace, monospace;
+    --font-sans: "JetBrains Mono", ui-monospace, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 8%, var(--glow), transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.08), transparent 38%),
+      var(--bg);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.surface-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+[data-theme="terminal"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
